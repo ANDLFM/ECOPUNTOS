@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoPuntos</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+
+    body {
+      background: #07110b;
+      color: white;
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      width: 290px;
+      background: linear-gradient(180deg, #8bb93d, #2e7d32);
+      padding: 25px 18px;
+      position: fixed;
+      height: 100vh;
+      box-shadow: 5px 0 25px rgba(0, 0, 0, 0.25);
+      overflow-y: auto;
+    }
+
+    .logo-box {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .logo-box img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      border-radius: 25px;
+      background: white;
+      padding: 10px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.45);
+      margin-bottom: 12px;
+    }
+
+    .logo-box h2 {
+      font-size: 30px;
+      color: white;
+    }
+
+    .logo-box p {
+      font-size: 15px;
+      color: #efffde;
+      margin-top: 5px;
+    }
+
+    .menu button {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 15px;
+      text-align: left;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .menu button:hover,
+    .menu button.active {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateX(6px);
+    }
+
+    .content {
+      margin-left: 290px;
+      width: calc(100% - 290px);
+      padding: 35px;
+    }
+
+    .section {
+      display: none;
+      animation: aparecer 0.5s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 45px;
+      margin-bottom: 15px;
+      color: #ffffff;
+    }
+
+    h2 {
+      font-size: 30px;
+      margin: 25px 0 15px;
+      color: #b6ff72;
+    }
+
+    p {
+      color: #d2d2d2;
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top left, #315f37, #102414 60%);
+      border-radius: 30px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 35px;
+      align-items: center;
+      box-shadow: 0 0 35px rgba(182, 255, 114, 0.18);
+      border: 1px solid #315f37;
+    }
+
+    .hero img {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 30px;
+      background: white;
+      padding: 14px;
+      box-shadow: 0 0 30px rgba(182, 255, 114, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #b6ff72, #43b047);
+      color: #173d20;
+      padding: 9px 18px;
+      border-radius: 25px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: #b6ff72;
+    }
+
+    .hero-buttons {
+      margin-top: 20px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .hero-buttons button {
+      border: none;
+      padding: 14px 20px;
+      border-radius: 15px;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: #b6ff72;
+      color: #102414;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #b6ff72;
+      border: 2px solid #b6ff72 !important;
+    }
+
+    .hero-buttons button:hover {
+      transform: scale(1.05);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .card {
+      background: #111c15;
+      border: 1px solid #315f37;
+      padding: 25px;
+      border-radius: 24px;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.18);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 28px rgba(182, 255, 114, 0.25);
+    }
+
+    .card h3 {
+      color: #b6ff72;
+      font-size: 23px;
+      margin-bottom: 10px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 25px;
+    }
+
+    .info-box {
+      background: #111c15;
+      border: 1px solid #315f37;
+      border-radius: 24px;
+      padding: 25px;
+    }
+
+    .form-box {
+      background: #111c15;
+      border-radius: 25px;
+      padding: 30px;
+      max-width: 700px;
+      box-shadow: 0 0 25px rgba(107, 255, 97, 0.12);
+      border: 1px solid #315f37;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      color: #b6ff72;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #315f37;
+      border-radius: 14px;
+      background: #08110c;
+      color: white;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #b6ff72;
+    }
+
+    button.save {
+      width: 100%;
+      margin-top: 25px;
+      padding: 15px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #b6ff72, #43b047);
+      color: #102414;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button.save:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 20px rgba(182, 255, 114, 0.4);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+
+    .stat {
+      background: linear-gradient(135deg, #1d3b24, #102414);
+      padding: 25px;
+      border-radius: 22px;
+      text-align: center;
+      border: 1px solid #315f37;
+    }
+
+    .stat span {
+      display: block;
+      font-size: 38px;
+      font-weight: bold;
+      color: #b6ff72;
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 25px;
+      background: #111c15;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    th {
+      background: #6d922f;
+      padding: 15px;
+      color: white;
+    }
+
+    td {
+      padding: 14px;
+      text-align: center;
+      border-bottom: 1px solid #29452e;
+      color: #d9d9d9;
+    }
+
+    .ranking-box {
+      background: #111c15;
+      padding: 25px;
+      border-radius: 22px;
+      margin-top: 25px;
+      border: 1px solid #315f37;
+    }
+
+    .ranking-box li {
+      font-size: 20px;
+      margin: 12px 0;
+      color: #d9d9d9;
+    }
+
+    .wow {
+      color: #b6ff72;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    @media (max-width: 850px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+
+      .app {
+        flex-direction: column;
+      }
+
+      .content {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero img {
+        margin: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="logo-box">
+        <img src="logo_EcoPuntos.jpeg" alt="Logo EcoPuntos">
+        <h2>EcoPuntos</h2>
+        <p>Recicla • Suma • Impacta</p>
+      </div>
+
+      <div class="menu">
+        <button class="active" onclick="mostrarSeccion('inicio', this)">🏠 Inicio</button>
+        <button onclick="mostrarSeccion('acerca', this)">🌱 Acerca de EcoPuntos</button>
+        <button onclick="mostrarSeccion('mision', this)">🌎 Misión y visión</button>
+        <button onclick="mostrarSeccion('reciclaje', this)">♻️ Reciclaje</button>
+        <button onclick="mostrarSeccion('usuarios', this)">🙋 Usuarios</button>
+        <button onclick="mostrarSeccion('estadisticas', this)">📊 Estadísticas</button>
+      </div>
+    </aside>
+
+    <main class="content">
+
+      <section id="inicio" class="section active">
+        <div class="hero">
+          <div>
+            <span class="badge">Aplicación ecológica con sistema de puntos</span>
+            <h1>Bienvenido a <span>EcoPuntos</span></h1>
+            <p>
+              EcoPuntos es una aplicación diseñada para motivar el reciclaje de una forma más
+              dinámica, visual y fácil de usar.
+            </p>
+            <p>
+              Aquí los usuarios pueden registrar los materiales reciclados, acumular puntos y visualizar
+              su impacto ambiental dentro de la comunidad.
+            </p>
+
+            <div class="hero-buttons">
+              <button class="btn-primary" onclick="irA('reciclaje')">Registrar reciclaje</button>
+              <button class="btn-secondary" onclick="irA('acerca')">Conocer más</button>
+            </div>
+          </div>
+
+          <div>
+            <img src="logo_EcoPuntos.jpeg" alt="Logo EcoPuntos">
+          </div>
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>♻️ Registra</h3>
+            <p>Guarda el material reciclado y la cantidad en kilogramos.</p>
+          </div>
+
+          <div class="card">
+            <h3>⭐ Gana puntos</h3>
+            <p>La aplicación calcula puntos automáticamente según el material reciclado.</p>
+          </div>
+
+          <div class="card">
+            <h3>🌎 Genera impacto</h3>
+            <p>Visualiza estadísticas que muestran el avance ecológico de los usuarios.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="acerca" class="section">
+        <h1>¿Qué es EcoPuntos?</h1>
+
+        <p>
+          EcoPuntos es una aplicación que busca incentivar el reciclaje mediante un sistema de puntos.
+          La idea principal es que los usuarios registren el material reciclado y la cantidad en kilogramos.
+        </p>
+
+        <p>
+          Después, la aplicación calcula automáticamente los puntos obtenidos y permite visualizar
+          el avance de los usuarios.
+        </p>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <h2>¿Para qué sirve?</h2>
+            <p>
+              Sirve para motivar a las personas a reciclar de manera constante, convirtiendo cada
+              acción ecológica en puntos.
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h2>¿Quiénes lo usan?</h2>
+            <p>
+              Puede ser utilizado por estudiantes, comunidades, escuelas o cualquier persona interesada
+              en apoyar el reciclaje.
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h2>¿Qué problema resuelve?</h2>
+            <p>
+              Ayuda a combatir la falta de motivación y seguimiento en las actividades de reciclaje.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="mision" class="section">
+        <h1>Misión y visión</h1>
+
+        <div class="info-grid">
+          <div class="info-box">
+            <h2>Misión</h2>
+            <p>
+              Promover el reciclaje mediante una aplicación sencilla que motive a las personas
+              a participar usando puntos, estadísticas y conciencia ambiental.
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h2>Visión</h2>
+            <p>
+              Convertir EcoPuntos en una herramienta útil para fomentar una cultura de reciclaje
+              sostenible en distintas comunidades.
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h2>¿Cómo funciona?</h2>
+            <p>1. El usuario registra su nombre.</p>
+            <p>2. Selecciona el material reciclado.</p>
+            <p>3. Ingresa la cantidad en kilogramos.</p>
+            <p>4. La aplicación calcula los puntos.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reciclaje" class="section">
+        <h1>Registrar reciclaje</h1>
+        <p>Completa los datos para registrar el reciclaje y calcular los puntos automáticamente.</p>
+
+        <div class="form-box">
+          <label>Nombre del usuario</label>
+          <input type="text" id="nombre" placeholder="Ejemplo: Andrea">
+
+          <label>Material reciclado</label>
+          <select id="material">
+            <option value="Plástico">Plástico</option>
+            <option value="Papel">Papel</option>
+            <option value="Vidrio">Vidrio</option>
+            <option value="Metal">Metal</option>
+            <option value="Cartón">Cartón</option>
+          </select>
+
+          <label>Cantidad en kilogramos</label>
+          <input type="number" id="cantidad" placeholder="Ejemplo: 3">
+
+          <button class="save" onclick="registrarReciclaje()">Registrar reciclaje</button>
+        </div>
+      </section>
+
+      <section id="usuarios" class="section">
+        <h1>Usuarios registrados</h1>
+        <p>Aquí se muestran los registros realizados por todos los usuarios.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Usuario</th>
+              <th>Material</th>
+              <th>Kilogramos</th>
+              <th>Puntos</th>
+            </tr>
+          </thead>
+          <tbody id="tablaRegistros"></tbody>
+        </table>
+
+        <div class="ranking-box">
+          <h2>🏆 Ranking de participación</h2>
+          <ol id="rankingUsuarios"></ol>
+        </div>
+      </section>
+
+      <section id="estadisticas" class="section">
+        <h1>Estadísticas de EcoPuntos</h1>
+        <p>Resumen del impacto generado por los usuarios.</p>
+
+        <div class="stats">
+          <div class="stat">
+            <span id="totalRegistros">0</span>
+            Registros realizados
+          </div>
+
+          <div class="stat">
+            <span id="totalKilos">0 kg</span>
+            Kilogramos reciclados
+          </div>
+
+          <div class="stat">
+            <span id="totalPuntos">0</span>
+            Puntos acumulados
+          </div>
+        </div>
+
+        <p class="wow">
+          Cada registro ayuda a generar conciencia ambiental y motiva a más personas a reciclar.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCESvEZ6zpp9PagSfZeJdUNtapNQvZFwIQ",
+      authDomain: "ecopuntos-1c27c.firebaseapp.com",
+      projectId: "ecopuntos-1c27c",
+      storageBucket: "ecopuntos-1c27c.firebasestorage.app",
+      messagingSenderId: "631416962781",
+      appId: "1:631416962781:web:1a14a4f4c1c3ff0a6e2534",
+      measurementId: "G-04YWX13BY5"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const puntosPorMaterial = {
+      "Plástico": 10,
+      "Papel": 8,
+      "Vidrio": 7,
+      "Metal": 12,
+      "Cartón": 6
+    };
+
+    window.mostrarSeccion = function(id, boton) {
+      const secciones = document.querySelectorAll(".section");
+      secciones.forEach(seccion => seccion.classList.remove("active"));
+
+      document.getElementById(id).classList.add("active");
+
+      const botones = document.querySelectorAll(".menu button");
+      botones.forEach(btn => btn.classList.remove("active"));
+
+      if (boton) {
+        boton.classList.add("active");
+      }
+    };
+
+    window.irA = function(id) {
+      const secciones = document.querySelectorAll(".section");
+      secciones.forEach(seccion => seccion.classList.remove("active"));
+
+      document.getElementById(id).classList.add("active");
+
+      const botones = document.querySelectorAll(".menu button");
+      botones.forEach(btn => btn.classList.remove("active"));
+    };
+
+    window.registrarReciclaje = async function() {
+      const nombre = document.getElementById("nombre").value.trim();
+      const material = document.getElementById("material").value;
+      const cantidad = Number(document.getElementById("cantidad").value);
+
+      if (nombre === "" || cantidad <= 0) {
+        alert("Por favor completa el nombre y una cantidad válida.");
+        return;
+      }
+
+      const puntos = cantidad * puntosPorMaterial[material];
+
+      try {
+        await addDoc(collection(db, "registros"), {
+          nombre: nombre,
+          material: material,
+          cantidad: cantidad,
+          puntos: puntos,
+          fecha: serverTimestamp()
+        });
+
+        document.getElementById("nombre").value = "";
+        document.getElementById("cantidad").value = "";
+
+        alert("Registro guardado en línea. Ganaste " + puntos + " puntos.");
+      } catch (error) {
+        alert("Error al guardar en Firebase: " + error.message);
+      }
+    };
+
+    const consulta = query(collection(db, "registros"), orderBy("fecha", "desc"));
+
+    onSnapshot(consulta, function(snapshot) {
+      const tabla = document.getElementById("tablaRegistros");
+      const ranking = document.getElementById("rankingUsuarios");
+
+      tabla.innerHTML = "";
+      ranking.innerHTML = "";
+
+      let totalKilos = 0;
+      let totalPuntos = 0;
+      let puntosUsuarios = {};
+
+      snapshot.forEach(function(doc) {
+        const registro = doc.data();
+
+        const nombre = registro.nombre || "Sin nombre";
+        const material = registro.material || "Sin material";
+        const cantidad = Number(registro.cantidad) || 0;
+        const puntos = Number(registro.puntos) || 0;
+
+        totalKilos += cantidad;
+        totalPuntos += puntos;
+
+        tabla.innerHTML += `
+          <tr>
+            <td>${nombre}</td>
+            <td>${material}</td>
+            <td>${cantidad} kg</td>
+            <td>${puntos}</td>
+          </tr>
+        `;
+
+        if (!puntosUsuarios[nombre]) {
+          puntosUsuarios[nombre] = 0;
+        }
+
+        puntosUsuarios[nombre] += puntos;
+      });
+
+      document.getElementById("totalRegistros").textContent = snapshot.size;
+      document.getElementById("totalKilos").textContent = totalKilos + " kg";
+      document.getElementById("totalPuntos").textContent = totalPuntos;
+
+      const usuariosOrdenados = Object.entries(puntosUsuarios).sort((a, b) => b[1] - a[1]);
+
+      if (usuariosOrdenados.length === 0) {
+        ranking.innerHTML = "<p>Aún no hay usuarios registrados.</p>";
+      } else {
+        usuariosOrdenados.forEach(function(usuario) {
+          ranking.innerHTML += `<li>${usuario[0]} - ${usuario[1]} puntos</li>`;
+        });
+      }
+    });
+  </script>
+</body>
+</html>
